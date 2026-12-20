@@ -1,2 +1,2 @@
 :- consult(atm_model).
-模範解答の額(月次明細_11月, 2700).   % 公式の模範解答 $27.00
+gold_amount(statement_2025_11, 2700).   % current gold $27.00

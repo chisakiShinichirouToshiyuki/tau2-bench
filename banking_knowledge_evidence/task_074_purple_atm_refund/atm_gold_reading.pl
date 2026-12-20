@@ -1,4 +1,4 @@
 :- consult(atm_official).
-% 規則: 他行 ATM の取引の手数料も払い戻し対象(マニュアルなし・模範解答の読み)
-% 支える文はマニュアルに無い。払い戻し済みの取引は除く
-払い戻し金額(T, 250) :- 取引(_, T), 取引の窓口種別(T, 他行), 手数料名目(T, 他行ATM手数料), \+ 払い戻し済み(T, _).
+% rule: other-bank ATM fees are refunded too (not in the knowledge base; the gold's reading)
+% No sentence supports it. Withdrawals with a posted rebate are excluded.
+refund_amount(T, 250) :- withdrawal(_, T), withdrawal_atm_kind(T, other_bank), fee_label(T, 'NON-RHO ATM FEE'), \+ rebate_posted(T, _).

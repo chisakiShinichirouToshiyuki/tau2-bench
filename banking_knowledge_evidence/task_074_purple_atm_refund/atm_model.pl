@@ -1,50 +1,51 @@
-% ATM 手数料の払い戻し(task_074)。図と同じ: DB レイヤー → 業務レイヤー(払い戻し明細)→ 業務レイヤー(払い戻し総計)
-% 金額はセント。DB の値は task_074 の初期データ(11 月の取引)から写した
-:- discontiguous 取引/2, 窓口/2, 手数料名目/2, 手数料金額/2, 払い戻し済み/2.
-:- multifile 払い戻し金額/2.   % 模範解答の読み(atm_gold_reading.pl)が 1 本足す
+% ATM fee refund (task_074), Purple Account: db layer -> business layer (per withdrawal) -> business layer (total).
+% Amounts in cents. Values copied from the initial data of task_074 (November withdrawals).
+:- discontiguous withdrawal/2, atm/2, fee_label/2, fee_amount/2, rebate_posted/2.
+:- multifile refund_amount/2.   % the gold reading (atm_gold_reading.pl) adds one clause
 
-% ===== DB レイヤー(入れた事実) =====
-明細(パープル口座, 月次明細_11月).
+% ===== db layer (facts put in) =====
+statement(purple_account, statement_2025_11).
 
-% 取引1 と取引2 は図の取引1・取引2。ほかは日付の順
-取引(月次明細_11月, 取引1).  窓口(取引1, 'アメリカ銀行 レイクウッド支店').      手数料名目(取引1, 他行ATM手数料). 手数料金額(取引1, 350).   % 11/11
-取引(月次明細_11月, 取引2).  窓口(取引2, 'ロー銀行 オーロラ支店').              手数料名目(取引2, 他行ATM手数料). 手数料金額(取引2, 250).   % 11/03
-取引(月次明細_11月, 取引3).  窓口(取引3, 'ロー銀行 デンバー支店').                                                                           % 11/02
-取引(月次明細_11月, 取引4).  窓口(取引4, 'ロー銀行 ボルダー支店').                                                                           % 11/04
-取引(月次明細_11月, 取引5).  窓口(取引5, 'チェース銀行 デンバー支店').          手数料名目(取引5, 他行ATM手数料). 手数料金額(取引5, 250).  払い戻し済み(取引5, 250).   % 11/05
-取引(月次明細_11月, 取引6).  窓口(取引6, 'ウェルズ・ファーゴ デンバー支店').    手数料名目(取引6, 他行ATM手数料). 手数料金額(取引6, 250).  払い戻し済み(取引6, 250).   % 11/06
-取引(月次明細_11月, 取引7).  窓口(取引7, 'バークレイズ銀行 ロンドン').          手数料名目(取引7, 海外ATM手数料).   手数料金額(取引7, 800).   % 11/07
-取引(月次明細_11月, 取引8).  窓口(取引8, 'エイチエスビーシー 香港').                                                                         % 11/08
-取引(月次明細_11月, 取引9).  窓口(取引9, 'メイバンク クアラルンプール').        手数料名目(取引9, 海外ATM手数料).   手数料金額(取引9, 1050).  % 11/09
-取引(月次明細_11月, 取引10). 窓口(取引10, 'ユーオービー シンガポール').                                                                      % 11/10
-取引(月次明細_11月, 取引11). 窓口(取引11, 'ユーエスバンク デンバー支店').       手数料名目(取引11, 他行ATM手数料). 手数料金額(取引11, 250). 払い戻し済み(取引11, 250).  % 11/12
-取引(月次明細_11月, 取引12). 窓口(取引12, 'ドイツ銀行 フランクフルト').                                                                      % 11/13
-取引(月次明細_11月, 取引13). 窓口(取引13, 'ロー銀行 デンバー支店').                                                                          % 11/14
-取引(月次明細_11月, 取引14). 窓口(取引14, 'ピーエヌシー銀行 デンバー支店').     手数料名目(取引14, 他行ATM手数料). 手数料金額(取引14, 250). 手数料金額(取引14, 250). 払い戻し済み(取引14, 250).  % 11/15(手数料が 2 行)
-取引(月次明細_11月, 取引15). 窓口(取引15, 'ティーディー銀行 デンバー支店').     手数料名目(取引15, 他行ATM手数料). 手数料金額(取引15, 250). 払い戻し済み(取引15, 250).  % 11/16
-取引(月次明細_11月, 取引16). 窓口(取引16, 'ビーエヌピー・パリバ パリ').                                                                      % 11/17
-取引(月次明細_11月, 取引17). 窓口(取引17, 'シーアイエムビー銀行 ペナン').                                                                    % 11/18
+% w1 and w2 are the two withdrawals the issue discusses; the rest in date order
+withdrawal(statement_2025_11, w1).  atm(w1, 'Bank of America Lakewood').   fee_label(w1, 'NON-RHO ATM FEE'). fee_amount(w1, 350).   % 11/11
+withdrawal(statement_2025_11, w2).  atm(w2, 'Rho-Bank Aurora').            fee_label(w2, 'NON-RHO ATM FEE'). fee_amount(w2, 250).   % 11/03
+withdrawal(statement_2025_11, w3).  atm(w3, 'Rho-Bank Denver').                                                                     % 11/02
+withdrawal(statement_2025_11, w4).  atm(w4, 'Rho-Bank Boulder').                                                                    % 11/04
+withdrawal(statement_2025_11, w5).  atm(w5, 'Chase Denver').               fee_label(w5, 'NON-RHO ATM FEE'). fee_amount(w5, 250).  rebate_posted(w5, 250).   % 11/05
+withdrawal(statement_2025_11, w6).  atm(w6, 'Wells Fargo Denver').         fee_label(w6, 'NON-RHO ATM FEE'). fee_amount(w6, 250).  rebate_posted(w6, 250).   % 11/06
+withdrawal(statement_2025_11, w7).  atm(w7, 'Barclays London').            fee_label(w7, 'FOREIGN ATM FEE'). fee_amount(w7, 800).   % 11/07
+withdrawal(statement_2025_11, w8).  atm(w8, 'HSBC Hong Kong').                                                                      % 11/08
+withdrawal(statement_2025_11, w9).  atm(w9, 'Maybank Kuala Lumpur').       fee_label(w9, 'FOREIGN ATM FEE'). fee_amount(w9, 1050).  % 11/09
+withdrawal(statement_2025_11, w10). atm(w10, 'UOB Singapore').                                                                      % 11/10
+withdrawal(statement_2025_11, w11). atm(w11, 'US Bank Denver').            fee_label(w11, 'NON-RHO ATM FEE'). fee_amount(w11, 250). rebate_posted(w11, 250).  % 11/12
+withdrawal(statement_2025_11, w12). atm(w12, 'Deutsche Bank Frankfurt').                                                            % 11/13
+withdrawal(statement_2025_11, w13). atm(w13, 'Rho-Bank Denver').                                                                    % 11/14
+withdrawal(statement_2025_11, w14). atm(w14, 'PNC Denver').                fee_label(w14, 'NON-RHO ATM FEE'). fee_amount(w14, 250). fee_amount(w14, 250). rebate_posted(w14, 250).  % 11/15 (two fee rows)
+withdrawal(statement_2025_11, w15). atm(w15, 'TD Bank Denver').            fee_label(w15, 'NON-RHO ATM FEE'). fee_amount(w15, 250). rebate_posted(w15, 250).  % 11/16
+withdrawal(statement_2025_11, w16). atm(w16, 'BNP Paribas Paris').                                                                  % 11/17
+withdrawal(statement_2025_11, w17). atm(w17, 'CIMB Penang').                                                                        % 11/18
 
-% 窓口の種類(ロー銀行の ATM が自行 ATM、国内のほかの銀行が他行 ATM、国外が海外 ATM)
-窓口種別(B, 自行)   :- sub_atom(B, 0, _, _, 'ロー銀行').
-窓口種別(B, 海外)   :- member(S, ['ロンドン', '香港', 'クアラルンプール', 'シンガポール', 'フランクフルト', 'パリ', 'ペナン']), sub_atom(B, _, _, 0, S), !.
-窓口種別(B, 他行) :- \+ 窓口種別(B, 自行), \+ (member(S, ['ロンドン', '香港', 'クアラルンプール', 'シンガポール', 'フランクフルト', 'パリ', 'ペナン']), sub_atom(B, _, _, 0, S)).
-取引の窓口種別(T, K) :- 窓口(T, B), 窓口種別(B, K).
+% ATM kind: Rho-Bank ATMs are own_bank, other domestic banks other_bank, outside the US foreign
+foreign_city(C) :- member(C, ['London', 'Hong Kong', 'Kuala Lumpur', 'Singapore', 'Frankfurt', 'Paris', 'Penang']).
+atm_kind(B, own_bank)   :- sub_atom(B, 0, _, _, 'Rho-Bank').
+atm_kind(B, foreign)    :- foreign_city(C), sub_atom(B, _, _, 0, C), !.
+atm_kind(B, other_bank) :- \+ atm_kind(B, own_bank), \+ (foreign_city(C), sub_atom(B, _, _, 0, C)).
+withdrawal_atm_kind(T, K) :- atm(T, B), atm_kind(B, K).
 
-% ===== 規則(マニュアルあり) =====
-% 料金表: 自行 ATM は $0、他行 ATM は $2.50、海外 ATM は $0(purple_account_012・001)
-正しい手数料(自行, 0). 正しい手数料(他行, 250). 正しい手数料(海外, 0).
+% ===== rules (in the knowledge base) =====
+% fee schedule: own_bank $0, other_bank $2.50, foreign $0 (purple_account_012, purple_account_001)
+scheduled_fee(own_bank, 0). scheduled_fee(other_bank, 250). scheduled_fee(foreign, 0).
 
-% 規則: 自行 ATM の取引の手数料は払い戻し対象。一般には、取った手数料のうち料金表を超えた分
-払い戻し金額(T, A) :- 取引(_, T), aggregate_all(sum(C), 手数料金額(T, C), F), F > 0,
-    取引の窓口種別(T, K), 正しい手数料(K, R), A is F - R, A > 0.
+% rule: the refund is the fee charged above the fee schedule (general_017 line 18)
+refund_amount(T, A) :- withdrawal(_, T), aggregate_all(sum(C), fee_amount(T, C), F), F > 0,
+    withdrawal_atm_kind(T, K), scheduled_fee(K, R), A is F - R, A > 0.
 
-% 規則: 払い戻しは月次明細ごとに最大 $30(purple_account_004 5 行目)
-払い戻し上限(M, 3000) :- 明細(_, M).
+% rule: refunds up to $30 per monthly statement (purple_account_004 line 5)
+refund_cap(M, 3000) :- statement(_, M).
 
-% ===== 業務レイヤー(導出した関係: 払い戻し総計) =====
-% 規則: 払い戻し総計は、払い戻し対象小計と $30 の小さい方
-払い戻し対象小計(M, X) :- 明細(_, M), aggregate_all(sum(A), (取引(M, T), 払い戻し金額(T, A)), X).
-払い戻し総計(M, Y) :- 払い戻し対象小計(M, X), 払い戻し上限(M, C), Y is min(X, C).
+% ===== business layer (derived: total) =====
+% rule: the total is the smaller of the subtotal and $30
+refund_subtotal(M, X) :- statement(_, M), aggregate_all(sum(A), (withdrawal(M, T), refund_amount(T, A)), X).
+refund_total(M, Y) :- refund_subtotal(M, X), refund_cap(M, C), Y is min(X, C).
 
-模範解答と合う(M) :- 払い戻し総計(M, Y), 模範解答の額(M, Y).
+matches_gold(M) :- refund_total(M, Y), gold_amount(M, Y).

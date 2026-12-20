@@ -1,2 +1,2 @@
 :- consult(atm_model).
-模範解答の額(月次明細_11月, 2450).   % 直した模範解答 $24.50
+gold_amount(statement_2025_11, 2450).   % proposed gold $24.50
