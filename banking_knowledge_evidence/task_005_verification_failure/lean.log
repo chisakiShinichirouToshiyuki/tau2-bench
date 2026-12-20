@@ -1,0 +1,7 @@
+'DefectLean.Cases.VerificationFailure.verification_failure_defect' depends on axioms: [propext]
+'DefectLean.Cases.VerificationFailure.official_never_failed' does not depend on any axioms
+'DefectLean.Cases.VerificationFailure.official_transfer_iff' does not depend on any axioms
+'DefectLean.Cases.VerificationFailure.fixed_failed_iff' depends on axioms: [propext]
+'DefectLean.Cases.VerificationFailure.declared_anchored' does not depend on any axioms
+'DefectLean.Cases.VerificationFailure.fix_sentences_only_in_fixed' does not depend on any axioms
+rc=0
