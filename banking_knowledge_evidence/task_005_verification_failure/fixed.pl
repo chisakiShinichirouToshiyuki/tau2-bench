@@ -1,4 +1,4 @@
 :- consult(official).
-% 規則: 本人確認の失敗(申告不一致 3 回)(マニュアルなし・提案)
-% 直しの段落の 2 文目と 4 文目: 2 つに届かない自己申告は失敗した試み。失敗した試みが 3 回で確認は失敗
-失敗(X) :- aggregate_all(count, 申告不一致(X, _), F), F >= 3.
+% rule: failed after 3 failed attempts (not in the current policy; proposed)
+% A declaration that does not match on 2 items is a failed attempt. 3 failed attempts: verification has failed.
+failed(X) :- aggregate_all(count, declaration_mismatch(X, _), F), F >= 3.

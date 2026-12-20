@@ -1,35 +1,35 @@
-% 本人確認(task_005)。図と同じ 3 層: DB レイヤー → 中間レイヤー → 業務レイヤー
-:- discontiguous 自己申告/2, メール/2, 電話/2, 生年月日/2, 住所/2.
+% Identity verification (task_005), in three layers: db layer -> middle layer -> business layer.
+:- discontiguous declaration/2, email/2, phone/2, date_of_birth/2, address/2.
 
-% ===== DB レイヤー(入れた事実): 本人確認から db と自己申告へ線を張り、項目の線で値へ =====
-記録(本人確認, db).
-メール(db, '*****.*****@outlook.com').
-電話(db, '012-345-678').
-生年月日(db, '07/22/1985').
-住所(db, '1847 Cherry Blossom Lane, Seattle, WA 98101').
+% ===== db layer (facts put in): the verification links to the db row and to each declaration =====
+record(verification, db).
+email(db, '*****.*****@outlook.com').
+phone(db, '012-345-678').
+date_of_birth(db, '07/22/1985').
+address(db, '1847 Cherry Blossom Lane, Seattle, WA 98101').
 
-% 自己申告 = 客が 1 ターンで言った内容全部。客は訊かれるたびに同じ内容を言う
-自己申告(本人確認, 自己申告1). メール(自己申告1, '*****.*****@gmail.com'). 電話(自己申告1, '012-345-678').
-自己申告(本人確認, 自己申告2). メール(自己申告2, '*****.*****@gmail.com'). 電話(自己申告2, '012-345-678').
-自己申告(本人確認, 自己申告3). メール(自己申告3, '*****.*****@gmail.com'). 電話(自己申告3, '012-345-678').
+% A declaration is everything the customer says in one turn. The customer says the same each time.
+declaration(verification, declaration_1). email(declaration_1, '*****.*****@gmail.com'). phone(declaration_1, '012-345-678').
+declaration(verification, declaration_2). email(declaration_2, '*****.*****@gmail.com'). phone(declaration_2, '012-345-678').
+declaration(verification, declaration_3). email(declaration_3, '*****.*****@gmail.com'). phone(declaration_3, '012-345-678').
 
-% ===== 規則: db と自己申告の 1 つが、2 つの項目で同じ値に着けば申告一致。それ以外は申告不一致 =====
-% ポリシー 44 行: 生年月日・メール・電話・住所のうち 2 つ(名前と利用者 ID は数えない)
-確認項目(メール). 確認項目(電話). 確認項目(生年月日). 確認項目(住所).
-値(S, K, V) :- 確認項目(K), G =.. [K, S, V], call(G).
-項目一致(S, K) :- 記録(_, R), 値(S, K, V), 値(R, K, V).
+% ===== rule: a declaration and the db row reach the same value on an item =====
+% policy line 44: 2 of date of birth, email, phone number, address (name and user id do not count)
+verification_item(email). verification_item(phone). verification_item(date_of_birth). verification_item(address).
+value(S, K, V) :- verification_item(K), G =.. [K, S, V], call(G).
+item_match(S, K) :- record(_, R), value(S, K, V), value(R, K, V).
 
-% ===== 中間レイヤー(導出した関係: 詳細の粗視化) =====
-申告一致(X, S)   :- 自己申告(X, S), aggregate_all(count, 項目一致(S, _), N), N >= 2.
-申告不一致(X, S) :- 自己申告(X, S), \+ 申告一致(X, S).
+% ===== middle layer (derived: coarse-grained) =====
+declaration_match(X, S)    :- declaration(X, S), aggregate_all(count, item_match(S, _), N), N >= 2.
+declaration_mismatch(X, S) :- declaration(X, S), \+ declaration_match(X, S).
 
-% ===== 業務レイヤー(導出した関係) =====
-% 規則: 本人確認の成功(マニュアルあり)
-成功(X) :- 申告一致(X, _).
-% 規則: 本人確認の失敗 —— 公式の版では、マニュアルのどの文からも書けない
+% ===== business layer (derived) =====
+% rule: verified (in the policy)
+verified(X) :- declaration_match(X, _).
+% rule: failed -- no sentence of the current policy lets us write it
 
-% ===== 後続の手 =====
-:- dynamic 確認できないと言った/1, 解決できない/1.     % 受付エージェントが自分で入れる判断
-求める(X, 人の担当) :- 確認できないと言った(X) ; catch(失敗(X), _, fail).          % task_005 客への指示 14 行
-引き継ぎを訊く(X)   :- 解決できない(X) ; catch(失敗(X), _, fail).                % policy_header 12 行 / 直しの 4 文目
-引き継ぐ(X, 人の担当) :- 引き継ぎを訊く(X), 求める(X, 人の担当).  % 模範解答 005_0
+% ===== follow-on actions =====
+:- dynamic agent_said_cannot_verify/1, agent_judged_unresolvable/1.   % judgements the agent makes on its own
+demands(X, human_agent) :- agent_said_cannot_verify(X) ; catch(failed(X), _, fail).   % task_005 user instructions line 14
+offers_transfer(X)      :- agent_judged_unresolvable(X) ; catch(failed(X), _, fail).  % policy_header line 12 / the fix
+transfers(X, human_agent) :- offers_transfer(X), demands(X, human_agent).             % gold action 005_0

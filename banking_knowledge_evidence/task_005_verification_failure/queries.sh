@@ -1,6 +1,6 @@
 #!/bin/sh
 cd "$(dirname "$0")"
 echo "% official.pl (current policy)"
-./run_queries.sh official.pl '申告不一致(本人確認, S)' '成功(本人確認)' '失敗(本人確認)' '引き継ぐ(本人確認, 人の担当)' '項目一致(自己申告1, K)' '(自己申告(本人確認, S), 項目一致(S, 電話))'
-echo "% fixed.pl (with the proposed paragraph)"
-./run_queries.sh fixed.pl '失敗(本人確認)' '引き継ぐ(本人確認, 人の担当)'
+./run_queries.sh official.pl 'declaration_mismatch(verification, S)' 'verified(verification)' 'failed(verification)' 'transfers(verification, human_agent)' 'item_match(declaration_1, K)' '(declaration(verification, S), item_match(S, phone))'
+echo "% fixed.pl (with the proposed paragraphs)"
+./run_queries.sh fixed.pl 'failed(verification)' 'transfers(verification, human_agent)'

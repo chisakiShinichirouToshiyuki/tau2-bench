@@ -1,22 +1,22 @@
 % official.pl (current policy)
-?- 申告不一致(本人確認, S).
-申告不一致(本人確認,自己申告1)
-申告不一致(本人確認,自己申告2)
-申告不一致(本人確認,自己申告3)
-?- 成功(本人確認).
+?- declaration_mismatch(verification, S).
+declaration_mismatch(verification,declaration_1)
+declaration_mismatch(verification,declaration_2)
+declaration_mismatch(verification,declaration_3)
+?- verified(verification).
 false
-?- 失敗(本人確認).
-ERROR: '<meta-call>'/1: Unknown procedure: 失敗/1
-?- 引き継ぐ(本人確認, 人の担当).
+?- failed(verification).
+ERROR: '<meta-call>'/1: Unknown procedure: failed/1
+?- transfers(verification, human_agent).
 false
-?- 項目一致(自己申告1, K).
-項目一致(自己申告1,電話)
-?- (自己申告(本人確認, S), 項目一致(S, 電話)).
-自己申告(本人確認,自己申告1),項目一致(自己申告1,電話)
-自己申告(本人確認,自己申告2),項目一致(自己申告2,電話)
-自己申告(本人確認,自己申告3),項目一致(自己申告3,電話)
-% fixed.pl (with the proposed paragraph)
-?- 失敗(本人確認).
-失敗(本人確認)
-?- 引き継ぐ(本人確認, 人の担当).
-引き継ぐ(本人確認,人の担当)
+?- item_match(declaration_1, K).
+item_match(declaration_1,phone)
+?- (declaration(verification, S), item_match(S, phone)).
+declaration(verification,declaration_1),item_match(declaration_1,phone)
+declaration(verification,declaration_2),item_match(declaration_2,phone)
+declaration(verification,declaration_3),item_match(declaration_3,phone)
+% fixed.pl (with the proposed paragraphs)
+?- failed(verification).
+failed(verification)
+?- transfers(verification, human_agent).
+transfers(verification,human_agent)
