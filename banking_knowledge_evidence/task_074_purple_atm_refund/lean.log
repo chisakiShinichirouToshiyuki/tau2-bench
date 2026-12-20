@@ -1,0 +1,4 @@
+'DefectLean.Cases.Task074PurpleRebate.official_gold_not_derivable' depends on axioms: [propext]
+'DefectLean.Cases.Task074PurpleRebate.fixed_gold_derivable' depends on axioms: [propext]
+'DefectLean.Cases.Task074PurpleRebate.gold_reading_reaches_2700' depends on axioms: [propext]
+rc=0
