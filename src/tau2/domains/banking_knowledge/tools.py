@@ -3886,7 +3886,7 @@ For deposits without available images, the dispute will proceed based on custome
 
         Args:
             card_id (string): The debit card ID to change PIN for
-            current_pin (string): The customer's current 4-digit PIN
+            current_pin (string): The customer's current 4-digit PIN. Must be exactly 4 digits and differ from new_pin; the tool does not compare it with the card record
             new_pin (string): The new 4-digit PIN chosen by the customer
 
         Returns:
