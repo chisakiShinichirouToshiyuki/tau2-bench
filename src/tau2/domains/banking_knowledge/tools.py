@@ -3348,8 +3348,8 @@ For deposits without available images, the dispute will proceed based on custome
         Args:
             card_id (string): The debit card ID to activate
             last_4_digits (string): Last 4 digits of the card number (for verification)
-            expiration_date (string): Card expiration date in MM/YY format
-            cvv (string): 3-digit CVV from the back of the card
+            expiration_date (string): Card expiration date in MM/YY format. Must be non-empty; the tool does not check the format or compare it with the card record
+            cvv (string): 3-digit CVV from the back of the card. Must be exactly 3 digits; the tool does not compare it with the card record
             pin (string): 4-digit PIN chosen by the customer
 
         Returns:
@@ -3419,8 +3419,8 @@ For deposits without available images, the dispute will proceed based on custome
         Args:
             card_id (string): The debit card ID to activate
             last_4_digits (string): Last 4 digits of the card number (for verification)
-            expiration_date (string): Card expiration date in MM/YY format
-            cvv (string): 3-digit CVV from the back of the card
+            expiration_date (string): Card expiration date in MM/YY format. Must be non-empty; the tool does not check the format or compare it with the card record
+            cvv (string): 3-digit CVV from the back of the card. Must be exactly 3 digits; the tool does not compare it with the card record
             pin (string): 4-digit PIN chosen by the customer
 
         Returns:
@@ -3502,8 +3502,8 @@ For deposits without available images, the dispute will proceed based on custome
         Args:
             card_id (string): The debit card ID to activate
             last_4_digits (string): Last 4 digits of the card number (for verification)
-            expiration_date (string): Card expiration date in MM/YY format
-            cvv (string): 3-digit CVV from the back of the card
+            expiration_date (string): Card expiration date in MM/YY format. Must be non-empty; the tool does not check the format or compare it with the card record
+            cvv (string): 3-digit CVV from the back of the card. Must be exactly 3 digits; the tool does not compare it with the card record
             pin (string): 4-digit PIN chosen by the customer
 
         Returns:
