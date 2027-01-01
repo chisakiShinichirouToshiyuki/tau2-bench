@@ -710,7 +710,7 @@ class KnowledgeTools(ToolKitBase):
         """
         result = query_database_tool("agent_discoverable_tools", "{}", db=self.db)
 
-        if "No results found" in result:
+        if "No results found" in result or "No records found" in result:
             return "No agent tools have been called yet. Search the knowledge base to discover available tools."
 
         return f"Your called agent tools:\n{result}"
@@ -4578,7 +4578,7 @@ class KnowledgeUserTools(ToolKitBase):
         """
         result = query_database_tool("user_discoverable_tools", "{}", db=self.db)
 
-        if "No results found" in result:
+        if "No results found" in result or "No records found" in result:
             return "No tools have been given to you yet by the agent."
 
         return f"Tools given to you by the agent:\n{result}"
