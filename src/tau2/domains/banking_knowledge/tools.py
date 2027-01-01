@@ -1769,7 +1769,7 @@ For deposits without available images, the dispute will proceed based on custome
             reason (string): Reason for applying this flag. Must be one of: 'retention_offer', 'loyalty_benefit', 'promotional', 'error_correction', 'other'
 
         Returns:
-            Account flag applied successfully.
+            'Account flag applied successfully!' followed by the flag ID, account, user ID, flag type, effective date, expiration date, and reason.
         """
         if (
             not credit_card_account_id
