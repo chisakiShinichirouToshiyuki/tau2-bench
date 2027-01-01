@@ -796,7 +796,7 @@ class KnowledgeTools(ToolKitBase):
 
     @is_discoverable_tool(ToolType.GENERIC)
     def emergency_credit_bureau_incident_transfer_1114(self) -> str:
-        """Emergency escalation tool for the 11/14 credit bureau reporting incident. Logs the case for priority handling by the credit bureau correction team.
+        """Emergency escalation tool for the 11/14 credit bureau reporting incident. Returns a confirmation that the case is flagged for priority handling by the credit bureau correction team; the tool itself writes no record to the database.
 
         Returns:
             Emergency escalation logged. Case has been flagged for priority handling by the credit bureau correction team. Proceed immediately with transfer_to_human_agents to complete the transfer.
