@@ -2184,7 +2184,7 @@ For deposits without available images, the dispute will proceed based on custome
             new_credit_limit (integer): The new total credit limit in dollars (e.g., 7500 for $7,500)
 
         Returns:
-            Credit limit increase approved and applied successfully.
+            'Credit limit increase approved!' followed by the account, previous limit, new limit, increase, and effective date.
         """
         if not credit_card_account_id or not user_id or new_credit_limit is None:
             return "Error: Missing required parameters."
