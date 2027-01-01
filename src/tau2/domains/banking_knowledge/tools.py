@@ -2481,6 +2481,8 @@ For deposits without available images, the dispute will proceed based on custome
             "user_id": user_id,
             "account_type": account_type,
             "account_class": account_class,
+            # Other tools read the kind of an account from "class"
+            "class": account_type,
             "current_holdings": "0.00",
             "status": "OPEN",
             "date_opened": today,
