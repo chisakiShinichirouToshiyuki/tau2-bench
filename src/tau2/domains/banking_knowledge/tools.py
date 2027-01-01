@@ -1915,7 +1915,7 @@ For deposits without available images, the dispute will proceed based on custome
             amount (number): The payment amount in dollars. Must be a positive number.
 
         Returns:
-            Credit card payment processed successfully.
+            'Payment processed successfully!' followed by the payment amount, the checking and credit card account IDs, the new checking balance, and the new credit card balance.
         """
         if (
             not user_id
