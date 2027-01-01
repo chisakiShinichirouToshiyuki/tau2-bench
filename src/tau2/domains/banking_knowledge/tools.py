@@ -1411,7 +1411,7 @@ For deposits without available images, the dispute will proceed based on custome
             expedited_shipping (boolean, optional): Whether to use expedited shipping (2-3 business days instead of 7-10)
 
         Returns:
-            Replacement credit card order placed successfully. The old card has been cancelled for security.
+            Order details starting with 'Order ID: <order_id>' (card account, reason, shipping address, shipping method, expected delivery), then a note that the old card has been cancelled for security.
         """
         if (
             not credit_card_account_id
