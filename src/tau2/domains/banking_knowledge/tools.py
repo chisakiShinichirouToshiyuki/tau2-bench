@@ -2484,6 +2484,8 @@ For deposits without available images, the dispute will proceed based on custome
             "current_holdings": "0.00",
             "status": "OPEN",
             "date_opened": today,
+            # Other tools read the name of the account class from "level"
+            "level": account_class,
         }
 
         success = add_to_db("accounts", account_id, account_record, db=self.db)
