@@ -2227,6 +2227,7 @@ For deposits without available images, the dispute will proceed based on custome
                 if order.get(
                     "credit_card_account_id"
                 ) == credit_card_account_id and order.get("status") in [
+                    "ORDERED",
                     "PENDING",
                     "PROCESSING",
                     "SHIPPED",
