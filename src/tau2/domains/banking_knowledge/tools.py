@@ -1544,9 +1544,10 @@ For deposits without available images, the dispute will proceed based on custome
         if not credit_card_account_id:
             return "Error: Missing required parameter: credit_card_account_id"
 
+        # The order statuses that count as pending, as in approve_credit_limit_increase_5847
         orders_result = query_database_tool(
             "credit_card_orders",
-            f'{{"credit_card_account_id": "{credit_card_account_id}"}}',
+            f'{{"credit_card_account_id": "{credit_card_account_id}", "status__in": ["ORDERED", "PENDING", "PROCESSING", "SHIPPED"]}}',
             db=self.db,
         )
 
