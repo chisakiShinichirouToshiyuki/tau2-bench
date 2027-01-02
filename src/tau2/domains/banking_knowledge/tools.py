@@ -2570,7 +2570,7 @@ For deposits without available images, the dispute will proceed based on custome
                 early_closure_config = PERSONAL_CHECKING_EARLY_CLOSURE.get(
                     account_level
                 )
-            elif account_class == "savings":
+            elif account_class in ("saving", "savings"):
                 early_closure_config = PERSONAL_SAVINGS_EARLY_CLOSURE.get(account_level)
 
             if early_closure_config and date_opened_str:
